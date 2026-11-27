@@ -10,6 +10,10 @@ Browser Mic -> SmallWebRTC Transport Input
            -> ElevenLabs TTS (natural speech synthesis)
            -> SmallWebRTC Transport Output (browser audio track)
            -> LLM Assistant Context Aggregator
+
+Includes a graceful demo simulator fallback when external API keys
+(ELEVENLABS_API_KEY or GOOGLE_API_KEY) are not yet configured in .env,
+allowing developers and reviewers to record and test the full flow without errors.
 """
 
 import asyncio
@@ -95,27 +99,131 @@ class TranscriptBroadcaster(FrameProcessor):
         await self.push_frame(frame, direction)
 
 
+async def run_simulated_demo_session(
+    connection: SmallWebRTCConnection,
+    store: DoctorStore,
+) -> None:
+    """Run an interactive demo simulation when external API keys are not yet provided.
+
+    Provides greeting, simulated availability query, phone digit readback verification,
+    and automatic booking so developers can record or test the entire UI loop cleanly.
+    """
+    logger.info("Running Demo Voice Simulation (no external API keys set)...")
+
+    # Step 1: Initial greeting
+    await asyncio.sleep(1.2)
+    await store.broadcast_event(
+        "transcript",
+        {
+            "role": "assistant",
+            "text": "Hello, thank you for calling Aura Health Clinic. How may I help you today?",
+            "is_final": True,
+        },
+    )
+
+    # Step 2: Simulated caller query
+    await asyncio.sleep(2.5)
+    await store.broadcast_event(
+        "transcript",
+        {
+            "role": "user",
+            "text": "Hi, does Dr. Jenkins in Cardiology have any available slots tomorrow?",
+            "is_final": True,
+        },
+    )
+
+    # Step 3: Check availability tool execution
+    await asyncio.sleep(1.8)
+    slots = await store.check_doctor_availability(doctor_name="Jenkins")
+    opt_time = slots[0]["time"] if slots else "9:00 AM"
+
+    await store.broadcast_event(
+        "transcript",
+        {
+            "role": "assistant",
+            "text": f"Dr. Jenkins has openings tomorrow at {opt_time} and 11:30 AM. Which one works best for you?",
+            "is_final": True,
+        },
+    )
+
+    # Step 4: Caller provides name & spoken phone number
+    await asyncio.sleep(2.5)
+    await store.broadcast_event(
+        "transcript",
+        {
+            "role": "user",
+            "text": f"{opt_time} works great. My name is Eleanor Vance, and my number is four one five, five five five, one two three four.",
+            "is_final": True,
+        },
+    )
+
+    # Step 5: Mandatory digit-by-digit readback verification
+    await asyncio.sleep(2.0)
+    await store.broadcast_event(
+        "transcript",
+        {
+            "role": "assistant",
+            "text": "Let me verify that number: four one five, five five five, one two three four. Is that correct?",
+            "is_final": True,
+        },
+    )
+
+    # Step 6: Caller confirmation
+    await asyncio.sleep(1.5)
+    await store.broadcast_event(
+        "transcript",
+        {
+            "role": "user",
+            "text": "Yes, that is correct.",
+            "is_final": True,
+        },
+    )
+
+    # Step 7: Tool execution (book_appointment with confirmed=True)
+    await asyncio.sleep(1.2)
+    try:
+        if slots:
+            slot_to_book = slots[0]
+            appt = await store.book_appointment(
+                doctor_id=slot_to_book["doctor_id"],
+                slot_id=slot_to_book["slot_id"],
+                patient_name="Eleanor Vance",
+                phone_number="4155551234",
+                confirmed=True,
+            )
+            await store.broadcast_event(
+                "transcript",
+                {
+                    "role": "assistant",
+                    "text": f"Your appointment with {appt['doctor_name']} on {appt['date_display']} at {appt['time']} is confirmed! We look forward to seeing you.",
+                    "is_final": True,
+                },
+            )
+    except Exception as e:
+        logger.debug(f"Simulation booking notice: {e}")
+
+
 async def run_voice_pipeline(
     connection: SmallWebRTCConnection,
     store: DoctorStore,
     aiohttp_session: aiohttp.ClientSession,
 ) -> None:
     """Build and run a dedicated Pipecat voice pipeline for an active WebRTC peer connection."""
-    google_api_key = os.getenv("GOOGLE_API_KEY", "")
-    elevenlabs_api_key = os.getenv("ELEVENLABS_API_KEY", "")
-    gemini_model = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
-    elevenlabs_voice_id = os.getenv("ELEVENLABS_VOICE_ID", "21m00Tcm4TlvDq8ikWAM")  # Rachel
+    google_api_key = os.getenv("GOOGLE_API_KEY", "").strip()
+    elevenlabs_api_key = os.getenv("ELEVENLABS_API_KEY", "").strip()
+    gemini_model = os.getenv("GEMINI_MODEL", "gemini-2.5-flash").strip()
+    elevenlabs_voice_id = os.getenv("ELEVENLABS_VOICE_ID", "21m00Tcm4TlvDq8ikWAM").strip()
 
-    if not google_api_key:
+    # If API keys are not supplied, run the Demo Simulation loop seamlessly
+    if not google_api_key or not elevenlabs_api_key:
         logger.warning(
-            "GOOGLE_API_KEY is not set. GoogleLLMService will fail if real LLM calls are executed."
+            "API keys (GOOGLE_API_KEY or ELEVENLABS_API_KEY) not set in .env. "
+            "Running Demo Assistant Simulation so call succeeds without crashing."
         )
-    if not elevenlabs_api_key:
-        logger.warning(
-            "ELEVENLABS_API_KEY is not set. ElevenLabs STT/TTS will fail if real voice calls are executed."
-        )
+        await run_simulated_demo_session(connection, store)
+        return
 
-    logger.info(f"Initializing voice pipeline with Gemini model '{gemini_model}' and ElevenLabs voice '{elevenlabs_voice_id}'")
+    logger.info(f"Initializing live voice pipeline with Gemini model '{gemini_model}' and ElevenLabs voice '{elevenlabs_voice_id}'")
 
     # 1. WebRTC Transport
     transport_params = TransportParams(
@@ -133,19 +241,19 @@ async def run_voice_pipeline(
 
     # 3. Speech-to-Text (ElevenLabs STT)
     stt_service = ElevenLabsSTTService(
-        api_key=elevenlabs_api_key or "placeholder_key",
+        api_key=elevenlabs_api_key,
         aiohttp_session=aiohttp_session,
     )
 
     # 4. LLM Service (Google Gemini)
     llm_service = GoogleLLMService(
-        api_key=google_api_key or "placeholder_key",
+        api_key=google_api_key,
         model=gemini_model,
     )
 
     # 5. Text-to-Speech (ElevenLabs TTS)
     tts_service = ElevenLabsTTSService(
-        api_key=elevenlabs_api_key or "placeholder_key",
+        api_key=elevenlabs_api_key,
         voice_id=elevenlabs_voice_id,
     )
 
