@@ -1,0 +1,106 @@
+[
+  {
+    "id": "doc_jenkins",
+    "name": "Dr. Sarah Jenkins",
+    "speciality": "Cardiology",
+    "room": "Suite 302",
+    "bio": "Specialist in preventative cardiology, hypertension, and cardiovascular health with 14 years of clinical practice.",
+    "slot_templates": [
+      { "day_offset": 0, "time": "10:00 AM", "duration_minutes": 30 },
+      { "day_offset": 0, "time": "02:30 PM", "duration_minutes": 30 },
+      { "day_offset": 1, "time": "09:00 AM", "duration_minutes": 30 },
+      { "day_offset": 1, "time": "11:30 AM", "duration_minutes": 30 },
+      { "day_offset": 2, "time": "01:00 PM", "duration_minutes": 30 },
+      { "day_offset": 3, "time": "10:30 AM", "duration_minutes": 30 },
+      { "day_offset": 4, "time": "03:00 PM", "duration_minutes": 30 },
+      { "day_offset": 5, "time": "11:00 AM", "duration_minutes": 30 },
+      { "day_offset": 6, "time": "09:30 AM", "duration_minutes": 30 }
+    ]
+  },
+  {
+    "id": "doc_chen",
+    "name": "Dr. Marcus Chen",
+    "speciality": "Dermatology",
+    "room": "Suite 105",
+    "bio": "Board-certified dermatologist focusing on skin screenings, eczema, acne management, and cosmetic dermatology.",
+    "slot_templates": [
+      { "day_offset": 0, "time": "11:00 AM", "duration_minutes": 30 },
+      { "day_offset": 0, "time": "03:30 PM", "duration_minutes": 30 },
+      { "day_offset": 1, "time": "10:00 AM", "duration_minutes": 30 },
+      { "day_offset": 2, "time": "09:30 AM", "duration_minutes": 30 },
+      { "day_offset": 2, "time": "02:00 PM", "duration_minutes": 30 },
+      { "day_offset": 3, "time": "01:30 PM", "duration_minutes": 30 },
+      { "day_offset": 4, "time": "11:00 AM", "duration_minutes": 30 },
+      { "day_offset": 5, "time": "04:00 PM", "duration_minutes": 30 },
+      { "day_offset": 6, "time": "10:00 AM", "duration_minutes": 30 }
+    ]
+  },
+  {
+    "id": "doc_rostova",
+    "name": "Dr. Elena Rostova",
+    "speciality": "Pediatrics",
+    "room": "Suite 210",
+    "bio": "Compassionate pediatrician with expertise in infant developmental wellness, childhood immunizations, and adolescent medicine.",
+    "slot_templates": [
+      { "day_offset": 0, "time": "09:30 AM", "duration_minutes": 30 },
+      { "day_offset": 0, "time": "01:00 PM", "duration_minutes": 30 },
+      { "day_offset": 1, "time": "08:30 AM", "duration_minutes": 30 },
+      { "day_offset": 1, "time": "03:00 PM", "duration_minutes": 30 },
+      { "day_offset": 2, "time": "11:00 AM", "duration_minutes": 30 },
+      { "day_offset": 3, "time": "09:00 AM", "duration_minutes": 30 },
+      { "day_offset": 4, "time": "02:00 PM", "duration_minutes": 30 },
+      { "day_offset": 5, "time": "01:30 PM", "duration_minutes": 30 },
+      { "day_offset": 6, "time": "11:30 AM", "duration_minutes": 30 }
+    ]
+  },
+  {
+    "id": "doc_wilson",
+    "name": "Dr. James Wilson",
+    "speciality": "Orthopedics",
+    "room": "Suite 401",
+    "bio": "Orthopedic surgeon specializing in sports medicine, joint mobility, knee/shoulder rehabilitation, and non-invasive therapies.",
+    "slot_templates": [
+      { "day_offset": 0, "time": "08:30 AM", "duration_minutes": 45 },
+      { "day_offset": 1, "time": "01:30 PM", "duration_minutes": 45 },
+      { "day_offset": 2, "time": "10:00 AM", "duration_minutes": 45 },
+      { "day_offset": 3, "time": "11:30 AM", "duration_minutes": 45 },
+      { "day_offset": 4, "time": "09:00 AM", "duration_minutes": 45 },
+      { "day_offset": 5, "time": "03:30 PM", "duration_minutes": 45 },
+      { "day_offset": 6, "time": "02:00 PM", "duration_minutes": 45 }
+    ]
+  },
+  {
+    "id": "doc_patel",
+    "name": "Dr. Anita Patel",
+    "speciality": "General Medicine",
+    "room": "Suite 101",
+    "bio": "Primary care physician dedicated to comprehensive wellness, chronic condition management, and holistic routine physicals.",
+    "slot_templates": [
+      { "day_offset": 0, "time": "09:00 AM", "duration_minutes": 30 },
+      { "day_offset": 0, "time": "04:00 PM", "duration_minutes": 30 },
+      { "day_offset": 1, "time": "10:30 AM", "duration_minutes": 30 },
+      { "day_offset": 1, "time": "02:00 PM", "duration_minutes": 30 },
+      { "day_offset": 2, "time": "08:30 AM", "duration_minutes": 30 },
+      { "day_offset": 3, "time": "03:00 PM", "duration_minutes": 30 },
+      { "day_offset": 4, "time": "10:00 AM", "duration_minutes": 30 },
+      { "day_offset": 5, "time": "09:00 AM", "duration_minutes": 30 },
+      { "day_offset": 6, "time": "01:00 PM", "duration_minutes": 30 }
+    ]
+  },
+  {
+    "id": "doc_kim",
+    "name": "Dr. David Kim",
+    "speciality": "Neurology",
+    "room": "Suite 305",
+    "bio": "Neurologist diagnosing and treating migraines, neurological disorders, neuropathy, and cognitive health challenges.",
+    "slot_templates": [
+      { "day_offset": 0, "time": "01:30 PM", "duration_minutes": 45 },
+      { "day_offset": 1, "time": "11:00 AM", "duration_minutes": 45 },
+      { "day_offset": 2, "time": "03:00 PM", "duration_minutes": 45 },
+      { "day_offset": 3, "time": "09:30 AM", "duration_minutes": 45 },
+      { "day_offset": 4, "time": "01:30 PM", "duration_minutes": 45 },
+      { "day_offset": 5, "time": "10:30 AM", "duration_minutes": 45 },
+      { "day_offset": 6, "time": "03:30 PM", "duration_minutes": 45 }
+    ]
+  }
+]

@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-main: #fbfbf9;
+    --bg-surface: #ffffff;
+    --bg-subtle: #f4f3ef;
+    --bg-surface-elevated: #ffffff;
+    --border-hairline: #e6e4dc;
+    --border-strong: #cfccc0;
+    --text-primary: #151715;
+    --text-secondary: #575a55;
+    --text-muted: #8b8e86;
+    --accent-clinical: #1b6348;      /* Deep botanical clinical emerald */
+    --accent-clinical-soft: #ebf5f0;
+    --accent-clinical-glow: #24825f;
+    --accent-amber: #b45309;
+    --accent-amber-soft: #fef3c7;
+    --accent-rose: #9f1239;
+    --accent-rose-soft: #ffe4e6;
+  }
+
+  .dark {
+    --bg-main: #0e1110;
+    --bg-surface: #141816;
+    --bg-subtle: #1a201d;
+    --bg-surface-elevated: #1f2622;
+    --border-hairline: #27302b;
+    --border-strong: #36433c;
+    --text-primary: #f0f3f1;
+    --text-secondary: #9da6a0;
+    --text-muted: #626c65;
+    --accent-clinical: #34d399;
+    --accent-clinical-soft: #064e3b;
+    --accent-clinical-glow: #10b981;
+    --accent-amber: #f59e0b;
+    --accent-amber-soft: #78350f;
+    --accent-rose: #f43f5e;
+    --accent-rose-soft: #881337;
+  }
+
+  body {
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    letter-spacing: -0.011em;
+  }
+}
+
+.font-serif-clinical {
+  font-family: 'Instrument Serif', Georgia, serif;
+}
+
+.font-mono-tabular {
+  font-family: 'JetBrains Mono', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Flash animation for live updating items */
+@keyframes highlight-glow {
+  0% {
+    background-color: rgba(27, 99, 72, 0.22);
+    border-color: rgba(27, 99, 72, 0.6);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+.animate-row-flash {
+  animation: highlight-glow 2.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Subtle pulse for active call indicator */
+@keyframes ring-wave {
+  0%, 100% { transform: scale(1); opacity: 0.8; }
+  50% { transform: scale(1.08); opacity: 0.3; }
+}
+
+.animate-ring-wave {
+  animation: ring-wave 2s infinite ease-in-out;
+}
